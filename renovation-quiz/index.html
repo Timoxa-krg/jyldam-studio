@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Remonto — рассчитайте стоимость ремонта за 1 минуту | Демо-проект</title>
+  <meta name="description" content="Демо квиз-лендинга: расчёт стоимости ремонта квартиры за 5 вопросов." />
+  <meta name="robots" content="noindex" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: {
+      fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+      colors: { accent: { 50:'#fff7ed', 100:'#ffedd5', 400:'#fb923c', 500:'#f97316', 600:'#ea580c' } }
+    } } }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    .opt input:checked + div{border-color:#f97316;background:#fff7ed;box-shadow:0 0 0 3px rgba(249,115,22,.15)}
+    .step{animation:fade .35s ease}
+    @keyframes fade{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+    input[type=range]{accent-color:#f97316}
+  </style>
+</head>
+<body class="font-sans bg-stone-950 text-white antialiased">
+
+  <div class="bg-stone-900 text-stone-400 text-xs text-center py-2 px-4">
+    Демо-проект портфолио веб-студии. Компания «Remonto» вымышленная, расчёт ориентировочный.
+  </div>
+
+  <!-- Hero -->
+  <header class="max-w-6xl mx-auto px-4 pt-6 flex items-center justify-between">
+    <a href="#" class="font-black text-2xl tracking-tight">remonto<span class="text-accent-500">.</span></a>
+    <a href="tel:+77000000000" class="text-sm text-stone-300 hover:text-white">+7 700 000 00 00</a>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-10 md:py-16 grid lg:grid-cols-5 gap-10 items-start">
+    <!-- Left: pitch -->
+    <section class="lg:col-span-2 lg:sticky lg:top-10">
+      <span class="inline-block bg-accent-500/15 text-accent-400 text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">Ремонт квартир под ключ</span>
+      <h1 class="mt-5 text-4xl md:text-5xl font-black leading-[1.05]">Узнайте стоимость ремонта <span class="text-accent-500">за 60 секунд</span></h1>
+      <p class="mt-5 text-stone-300 text-lg">Ответьте на 5 вопросов и получите расчёт с вилкой цен, сроками и списком работ. Без звонков, если не хотите.</p>
+      <ul class="mt-8 space-y-3 text-stone-300">
+        <li class="flex gap-3"><span class="text-accent-500 font-bold">✓</span> Фиксированная смета в договоре</li>
+        <li class="flex gap-3"><span class="text-accent-500 font-bold">✓</span> Оплата поэтапно, после приёмки каждого этапа</li>
+        <li class="flex gap-3"><span class="text-accent-500 font-bold">✓</span> Фотоотчёт в WhatsApp каждый день</li>
+        <li class="flex gap-3"><span class="text-accent-500 font-bold">✓</span> Гарантия на работы 2 года</li>
+      </ul>
+      <div class="mt-10 hidden lg:grid grid-cols-3 gap-4 text-center">
+        <div class="bg-stone-900 rounded-2xl p-4"><p class="text-2xl font-black">48</p><p class="text-xs text-stone-400 mt-1">объектов в 2026*</p></div>
+        <div class="bg-stone-900 rounded-2xl p-4"><p class="text-2xl font-black">±5%</p><p class="text-xs text-stone-400 mt-1">точность сметы*</p></div>
+        <div class="bg-stone-900 rounded-2xl p-4"><p class="text-2xl font-black">2 года</p><p class="text-xs text-stone-400 mt-1">гарантия</p></div>
+      </div>
+      <p class="hidden lg:block mt-2 text-[10px] text-stone-500">*демо-данные</p>
+    </section>
+
+    <!-- Right: quiz -->
+    <section class="lg:col-span-3 bg-white text-stone-900 rounded-[2rem] shadow-2xl shadow-black/40 p-6 md:p-10">
+      <div class="flex items-center justify-between text-sm font-semibold">
+        <span id="stepLabel">Вопрос 1 из 5</span>
+        <span class="text-accent-600" id="bonusLabel">🎁 Скидка 5% за прохождение</span>
+      </div>
+      <div class="mt-3 h-2 bg-stone-100 rounded-full overflow-hidden"><div id="bar" class="h-full bg-accent-500 rounded-full transition-all duration-500" style="width:20%"></div></div>
+
+      <form id="quiz" class="mt-8">
+        <!-- Step 1 -->
+        <div class="step" data-step="1">
+          <h2 class="text-2xl font-extrabold">Какое помещение ремонтируем?</h2>
+          <div class="mt-6 grid grid-cols-2 gap-3">
+            <label class="opt cursor-pointer"><input type="radio" name="type" value="new" class="sr-only" checked><div class="border-2 border-stone-200 rounded-2xl p-4 h-full transition"><p class="text-3xl">🏗️</p><p class="font-bold mt-2">Новостройка</p><p class="text-xs text-stone-500">черновая или предчистовая</p></div></label>
+            <label class="opt cursor-pointer"><input type="radio" name="type" value="old" class="sr-only"><div class="border-2 border-stone-200 rounded-2xl p-4 h-full transition"><p class="text-3xl">🏠</p><p class="font-bold mt-2">Вторичка</p><p class="text-xs text-stone-500">с демонтажом старого</p></div></label>
+            <label class="opt cursor-pointer"><input type="radio" name="type" value="house" class="sr-only"><div class="border-2 border-stone-200 rounded-2xl p-4 h-full transition"><p class="text-3xl">🏡</p><p class="font-bold mt-2">Частный дом</p><p class="text-xs text-stone-500">внутренняя отделка</p></div></label>
+            <label class="opt cursor-pointer"><input type="radio" name="type" value="office" class="sr-only"><div class="border-2 border-stone-200 rounded-2xl p-4 h-full transition"><p class="text-3xl">🏢</p><p class="font-bold mt-2">Коммерция</p><p class="text-xs text-stone-500">офис, салон, кафе</p></div></label>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step hidden" data-step="2">
+          <h2 class="text-2xl font-extrabold">Какая площадь?</h2>
+          <p class="mt-2 text-stone-500 text-sm">Общая площадь по техпаспорту</p>
+          <div class="mt-10 text-center"><span id="areaVal" class="text-6xl font-black">60</span><span class="text-2xl font-bold text-stone-400"> м²</span></div>
+          <input id="area" name="area" type="range" min="15" max="250" value="60" class="w-full mt-6" />
+          <div class="flex justify-between text-xs text-stone-400 mt-1"><span>15 м²</span><span>250 м²</span></div>
+          <div class="mt-6 flex flex-wrap gap-2 justify-center">
+            <button type="button" class="preset text-sm border border-stone-200 rounded-full px-3 py-1 hover:border-accent-500" data-v="38">1-комн ~38</button>
+            <button type="button" class="preset text-sm border border-stone-200 rounded-full px-3 py-1 hover:border-accent-500" data-v="60">2-комн ~60</button>
+            <button type="button" class="preset text-sm border border-stone-200 rounded-full px-3 py-1 hover:border-accent-500" data-v="85">3-комн ~85</button>
+            <button type="button" class="preset text-sm border border-stone-200 rounded-full px-3 py-1 hover:border-accent-500" data-v="120">4-комн ~120</button>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step hidden" data-step="3">
+          <h2 class="text-2xl font-extrabold">Какой ремонт нужен?</h2>
+          <div class="mt-6 space-y-3">
+            <label class="opt cursor-pointer block"><input type="radio" name="level" value="cosm" class="sr-only"><div class="border-2 border-stone-200 rounded-2xl p-4 flex justify-between gap-4 transition"><div><p class="font-bold">Косметический</p><p class="text-sm text-stone-500">обои или покраска, ламинат, замена розеток</p></div><p class="text-sm font-bold whitespace-nowrap">от 25 000 ₸/м²</p></div></label>
+            <label class="opt cursor-pointer block"><input type="radio" name="level" value="cap" class="sr-only" checked><div class="border-2 border-stone-200 rounded-2xl p-4 flex justify-between gap-4 transition"><div><p class="font-bold">Капитальный <span class="ml-1 text-[10px] bg-accent-500 text-white px-2 py-0.5 rounded-full align-middle">чаще выбирают</span></p><p class="text-sm text-stone-500">электрика, сантехника, стяжка, штукатурка, чистовая отделка</p></div><p class="text-sm font-bold whitespace-nowrap">от 55 000 ₸/м²</p></div></label>
+            <label class="opt cursor-pointer block"><input type="radio" name="level" value="design" class="sr-only"><div class="border-2 border-stone-200 rounded-2xl p-4 flex justify-between gap-4 transition"><div><p class="font-bold">Дизайнерский</p><p class="text-sm text-stone-500">по дизайн-проекту, сложные потолки, подсветка, декор</p></div><p class="text-sm font-bold whitespace-nowrap">от 90 000 ₸/м²</p></div></label>
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="step hidden" data-step="4">
+          <h2 class="text-2xl font-extrabold">Что ещё включить?</h2>
+          <p class="mt-2 text-stone-500 text-sm">Можно выбрать несколько</p>
+          <div class="mt-6 grid sm:grid-cols-2 gap-3">
+            <label class="opt cursor-pointer"><input type="checkbox" name="extra" value="design" class="sr-only"><div class="border-2 border-stone-200 rounded-2xl p-4 transition"><p class="font-bold">📐 Дизайн-проект</p><p class="text-xs text-stone-500">+4 000 ₸/м²</p></div></label>
+            <label class="opt cursor-pointer"><input type="checkbox" name="extra" value="materials" class="sr-only"><div class="border-2 border-stone-200 rounded-2xl p-4 transition"><p class="font-bold">🧱 Черновые материалы</p><p class="text-xs text-stone-500">закупим и привезём сами</p></div></label>
+            <label class="opt cursor-pointer"><input type="checkbox" name="extra" value="ac" class="sr-only"><div class="border-2 border-stone-200 rounded-2xl p-4 transition"><p class="font-bold">❄️ Кондиционеры</p><p class="text-xs text-stone-500">трассы и монтаж</p></div></label>
+            <label class="opt cursor-pointer"><input type="checkbox" name="extra" value="clean" class="sr-only"><div class="border-2 border-stone-200 rounded-2xl p-4 transition"><p class="font-bold">🧽 Клининг после ремонта</p><p class="text-xs text-stone-500">въезжаете в чистую квартиру</p></div></label>
+          </div>
+        </div>
+
+        <!-- Step 5 -->
+        <div class="step hidden" data-step="5">
+          <h2 class="text-2xl font-extrabold">Куда отправить расчёт?</h2>
+          <p class="mt-2 text-stone-500 text-sm">Пришлём подробную смету и примеры работ. Не звоним без вашего согласия.</p>
+          <div class="mt-6 space-y-3">
+            <input name="name" required placeholder="Ваше имя" class="w-full border-2 border-stone-200 rounded-xl px-4 py-3 focus:outline-none focus:border-accent-500" />
+            <input name="phone" required type="tel" placeholder="WhatsApp: +7 ___ ___ __ __" class="w-full border-2 border-stone-200 rounded-xl px-4 py-3 focus:outline-none focus:border-accent-500" />
+            <label class="flex gap-2 text-xs text-stone-500"><input type="checkbox" required class="mt-0.5"> Согласен(на) на обработку персональных данных</label>
+          </div>
+        </div>
+
+        <!-- Result -->
+        <div id="result" class="hidden step">
+          <p class="text-sm font-semibold text-accent-600">Ваш ориентировочный расчёт</p>
+          <h2 class="mt-2 text-4xl md:text-5xl font-black"><span id="rMin"></span> — <span id="rMax"></span> ₸</h2>
+          <p class="mt-2 text-stone-500 text-sm">Стоимость работ<span id="rMat"></span>, с учётом скидки 5% за прохождение теста</p>
+          <div class="mt-6 grid grid-cols-3 gap-3 text-center">
+            <div class="bg-stone-100 rounded-2xl p-4"><p class="text-xs text-stone-500">Площадь</p><p class="font-extrabold text-lg" id="rArea"></p></div>
+            <div class="bg-stone-100 rounded-2xl p-4"><p class="text-xs text-stone-500">Срок</p><p class="font-extrabold text-lg" id="rTime"></p></div>
+            <div class="bg-stone-100 rounded-2xl p-4"><p class="text-xs text-stone-500">Этапов оплаты</p><p class="font-extrabold text-lg" id="rStages"></p></div>
+          </div>
+          <a id="waLink" target="_blank" class="mt-8 flex justify-center items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-4 rounded-2xl transition">Получить подробную смету в WhatsApp</a>
+          <button type="button" id="restart" class="mt-3 w-full text-sm text-stone-500 hover:text-stone-900">Пересчитать</button>
+          <p class="mt-4 text-[11px] text-stone-400">Демо: в реальном проекте заявка автоматически уходит в Telegram и Google-таблицу компании.</p>
+        </div>
+
+        <!-- Nav -->
+        <div id="nav" class="mt-10 flex gap-3">
+          <button type="button" id="back" class="hidden px-6 py-4 rounded-2xl font-bold border-2 border-stone-200 hover:border-stone-400">Назад</button>
+          <button type="button" id="next" class="flex-1 bg-accent-500 hover:bg-accent-600 text-white font-bold py-4 rounded-2xl transition">Далее →</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- Works -->
+  <section class="max-w-6xl mx-auto px-4 pb-20">
+    <h2 class="text-3xl font-black">Как мы работаем</h2>
+    <div class="mt-8 grid md:grid-cols-4 gap-4">
+      <div class="bg-stone-900 rounded-3xl p-6"><p class="text-accent-500 font-black text-3xl">1</p><p class="mt-3 font-bold">Бесплатный замер</p><p class="text-sm text-stone-400 mt-1">Приезжаем, замеряем, обсуждаем пожелания.</p></div>
+      <div class="bg-stone-900 rounded-3xl p-6"><p class="text-accent-500 font-black text-3xl">2</p><p class="mt-3 font-bold">Смета и договор</p><p class="text-sm text-stone-400 mt-1">Фиксируем цену и сроки, оплата поэтапная.</p></div>
+      <div class="bg-stone-900 rounded-3xl p-6"><p class="text-accent-500 font-black text-3xl">3</p><p class="mt-3 font-bold">Ремонт</p><p class="text-sm text-stone-400 mt-1">Ежедневные фотоотчёты, прораб на связи.</p></div>
+      <div class="bg-stone-900 rounded-3xl p-6"><p class="text-accent-500 font-black text-3xl">4</p><p class="mt-3 font-bold">Приёмка</p><p class="text-sm text-stone-400 mt-1">Проверяем по чек-листу, даём гарантию 2 года.</p></div>
+    </div>
+  </section>
+
+  <footer class="border-t border-stone-800 py-8 text-center text-xs text-stone-500 px-4">© 2026 Remonto (вымышленный бренд). Демо-проект портфолио. Цены ориентировочные.</footer>
+
+  <script>
+    const steps = [...document.querySelectorAll('[data-step]')];
+    const total = steps.length;
+    let cur = 1;
+    const $ = id => document.getElementById(id);
+    const money = n => (Math.round(n / 10000) * 10000).toLocaleString('ru-RU');
+
+    function show(n){
+      steps.forEach(s => s.classList.toggle('hidden', +s.dataset.step !== n));
+      $('stepLabel').textContent = `Вопрос ${n} из ${total}`;
+      $('bar').style.width = (n / total * 100) + '%';
+      $('back').classList.toggle('hidden', n === 1);
+      $('next').textContent = n === total ? 'Получить расчёт' : 'Далее →';
+    }
+
+    $('area').addEventListener('input', e => $('areaVal').textContent = e.target.value);
+    document.querySelectorAll('.preset').forEach(b => b.onclick = () => { $('area').value = b.dataset.v; $('areaVal').textContent = b.dataset.v; });
+
+    $('next').onclick = () => {
+      if (cur === total) {
+        const inputs = steps[total - 1].querySelectorAll('input[required]');
+        for (const i of inputs) { if (!i.checkValidity()) { i.reportValidity(); return; } }
+        return calc();
+      }
+      if (cur === 3 && !document.querySelector('[name=level]:checked')) return;
+      cur++; show(cur);
+    };
+    $('back').onclick = () => { cur--; show(cur); };
+
+    function calc(){
+      const fd = new FormData($('quiz'));
+      const area = +fd.get('area');
+      const type = fd.get('type');
+      const level = fd.get('level');
+      const extras = fd.getAll('extra');
+      const rate = { cosm: [25000, 35000], cap: [55000, 75000], design: [90000, 130000] }[level];
+      const k = { new: 1, old: 1.15, house: 1.1, office: 1.05 }[type];
+      let min = area * rate[0] * k, max = area * rate[1] * k;
+      if (extras.includes('design')) { min += area * 4000; max += area * 4000; }
+      if (extras.includes('ac')) { min += 120000; max += 250000; }
+      if (extras.includes('clean')) { min += area * 600; max += area * 900; }
+      min *= .95; max *= .95;
+      const weeks = Math.max(2, Math.round(area / ({ cosm: 25, cap: 12, design: 8 }[level])));
+      $('rMin').textContent = money(min);
+      $('rMax').textContent = money(max);
+      $('rMat').textContent = extras.includes('materials') ? ' + черновые материалы (по смете)' : ' без материалов';
+      $('rArea').textContent = area + ' м²';
+      $('rTime').textContent = `${weeks}–${weeks + 2} нед.`;
+      $('rStages').textContent = level === 'cosm' ? '2' : '4';
+      const levelName = { cosm: 'косметический', cap: 'капитальный', design: 'дизайнерский' }[level];
+      const msg = `Здравствуйте! Я ${fd.get('name')}. Прошёл(ла) расчёт на сайте: ${levelName} ремонт, ${area} м². Ориентир ${money(min)}–${money(max)} ₸. Пришлите подробную смету.`;
+      $('waLink').href = 'https://wa.me/77000000000?text=' + encodeURIComponent(msg);
+      steps.forEach(s => s.classList.add('hidden'));
+      $('nav').classList.add('hidden');
+      $('result').classList.remove('hidden');
+      $('stepLabel').textContent = 'Готово!';
+      $('bar').style.width = '100%';
+    }
+
+    $('restart').onclick = () => {
+      $('result').classList.add('hidden');
+      $('nav').classList.remove('hidden');
+      cur = 1; show(1);
+    };
+    show(1);
+  </script>
+</body>
+</html>

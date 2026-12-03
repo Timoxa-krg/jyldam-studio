@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumident — стоматология в Алматы | Демо-проект</title>
+  <meta name="description" content="Демо-лендинг стоматологической клиники: услуги и цены, врачи, рассрочка, запись в WhatsApp." />
+  <meta property="og:title" content="Lumident — стоматология без страха" />
+  <meta property="og:description" content="Лечение, имплантация, брекеты, гигиена. Рассрочка 0-0-12." />
+  <meta name="robots" content="noindex" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Manrope', 'system-ui', 'sans-serif'] },
+          colors: { brand: { 50:'#ecfeff',100:'#cffafe',200:'#a5f3fc',500:'#06b6d4',600:'#0891b2',700:'#0e7490',900:'#164e63' } }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    .reveal{opacity:0;transform:translateY(24px);transition:all .7s ease}
+    .reveal.show{opacity:1;transform:none}
+    details summary::-webkit-details-marker{display:none}
+  </style>
+</head>
+<body class="font-sans text-slate-800 bg-white antialiased">
+
+  <!-- Demo banner -->
+  <div class="bg-slate-900 text-slate-200 text-xs text-center py-2 px-4">
+    Демо-проект портфолио веб-студии. Клиника «Lumident» вымышленная, цены и данные примерные.
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-slate-100">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2 font-extrabold text-xl text-brand-900">
+        <svg class="w-8 h-8 text-brand-500" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c-2 0-3 1-4.5 1S5 2 3.8 3.2C2 5 2.6 8.6 3.6 11c.8 2 1 4 1.4 6.5.3 2 .8 4.5 2.2 4.5 1.6 0 1.8-2.6 2.3-4.6.3-1.4.9-2.4 2.5-2.4s2.2 1 2.5 2.4c.5 2 .7 4.6 2.3 4.6 1.4 0 1.9-2.5 2.2-4.5.4-2.5.6-4.5 1.4-6.5 1-2.4 1.6-6-.2-7.8C19 2 17.6 3 16.5 3 15 3 14 2 12 2z"/></svg>
+        Lumident
+      </a>
+      <nav class="hidden md:flex gap-8 text-sm font-medium text-slate-600">
+        <a href="#services" class="hover:text-brand-600">Услуги и цены</a>
+        <a href="#doctors" class="hover:text-brand-600">Врачи</a>
+        <a href="#reviews" class="hover:text-brand-600">Отзывы</a>
+        <a href="#faq" class="hover:text-brand-600">Вопросы</a>
+        <a href="#contacts" class="hover:text-brand-600">Контакты</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <button id="langBtn" class="text-xs font-bold border border-slate-200 rounded-full px-3 py-1 hover:border-brand-500" aria-label="Сменить язык">ҚАЗ</button>
+        <a href="#form" class="hidden sm:inline-flex bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold px-4 py-2 rounded-full transition">Записаться</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-brand-50 via-white to-sky-50">
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-brand-200/50 rounded-full blur-3xl"></div>
+    <div class="absolute -bottom-32 -left-20 w-80 h-80 bg-sky-200/40 rounded-full blur-3xl"></div>
+    <div class="relative max-w-6xl mx-auto px-4 py-16 md:py-24 grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <span class="inline-flex items-center gap-2 bg-white shadow-sm rounded-full px-3 py-1 text-xs font-semibold text-brand-700 mb-6">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> <span data-i18n="badge">Сегодня есть свободные окна</span>
+        </span>
+        <h1 class="text-4xl md:text-5xl font-extrabold leading-tight text-slate-900" data-i18n="h1">
+          Стоматология, в которую <span class="text-brand-600">не страшно</span> идти
+        </h1>
+        <p class="mt-5 text-lg text-slate-600" data-i18n="sub">
+          Лечим без боли под современной анестезией, говорим честную цену до начала лечения. Рассрочка Kaspi 0-0-12.
+        </p>
+        <div class="mt-8 flex flex-col sm:flex-row gap-3">
+          <a href="https://wa.me/77000000000?text=Здравствуйте!%20Хочу%20записаться%20на%20консультацию" target="_blank" class="inline-flex justify-center items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-semibold px-6 py-4 rounded-2xl shadow-lg shadow-emerald-500/20 transition">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>
+            <span data-i18n="cta1">Записаться в WhatsApp</span>
+          </a>
+          <a href="#services" class="inline-flex justify-center items-center px-6 py-4 rounded-2xl font-semibold text-slate-700 bg-white border border-slate-200 hover:border-brand-500 transition" data-i18n="cta2">Посмотреть цены</a>
+        </div>
+        <dl class="mt-10 grid grid-cols-3 gap-4 max-w-md">
+          <div><dt class="text-2xl font-extrabold text-slate-900">4,9★</dt><dd class="text-xs text-slate-500">рейтинг в 2GIS*</dd></div>
+          <div><dt class="text-2xl font-extrabold text-slate-900">0 ₸</dt><dd class="text-xs text-slate-500">первичная консультация</dd></div>
+          <div><dt class="text-2xl font-extrabold text-slate-900">0-0-12</dt><dd class="text-xs text-slate-500">рассрочка Kaspi</dd></div>
+        </dl>
+        <p class="mt-2 text-[10px] text-slate-400">*демо-данные</p>
+      </div>
+      <!-- Illustration card -->
+      <div class="relative">
+        <div class="bg-white rounded-3xl shadow-2xl shadow-brand-900/10 p-6 md:p-8 border border-slate-100">
+          <div class="flex items-center gap-4">
+            <div class="w-14 h-14 rounded-2xl bg-brand-100 flex items-center justify-center text-brand-700 font-extrabold text-xl">АС</div>
+            <div>
+              <p class="font-bold text-slate-900">Айгерим Серикова</p>
+              <p class="text-sm text-slate-500">Стоматолог-терапевт · ведёт приём сегодня</p>
+            </div>
+          </div>
+          <div class="mt-6 grid grid-cols-3 gap-2 text-center text-sm">
+            <button class="slot py-2 rounded-xl border border-slate-200 hover:border-brand-500">10:30</button>
+            <button class="slot py-2 rounded-xl border border-slate-200 hover:border-brand-500">13:00</button>
+            <button class="slot py-2 rounded-xl border border-slate-200 hover:border-brand-500">16:45</button>
+          </div>
+          <a href="#form" id="slotCta" class="mt-4 block text-center bg-brand-600 hover:bg-brand-700 text-white font-semibold py-3 rounded-xl transition">Выбрать время</a>
+          <div class="mt-6 flex items-center gap-3 bg-brand-50 rounded-2xl p-4">
+            <svg class="w-8 h-8 text-brand-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.6-4A12 12 0 0112 2.9 12 12 0 013.4 6 12 12 0 003 9c0 5.6 3.8 10.3 9 11.6 5.2-1.3 9-6 9-11.6 0-1-.1-2-.4-3z"/></svg>
+            <p class="text-sm text-slate-700">Гарантия на пломбы — <b>2 года</b>, на импланты — <b>пожизненно</b> по условиям договора</p>
+          </div>
+        </div>
+        <div class="hidden md:block absolute -left-8 -bottom-6 bg-white rounded-2xl shadow-xl px-4 py-3 border border-slate-100">
+          <p class="text-xs text-slate-500">Ответ администратора</p>
+          <p class="font-bold text-slate-900">≈ 5 минут</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits -->
+  <section class="max-w-6xl mx-auto px-4 py-16">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="reveal p-6 rounded-3xl bg-slate-50">
+        <div class="w-12 h-12 rounded-2xl bg-white shadow flex items-center justify-center text-2xl mb-4">💉</div>
+        <h3 class="font-bold text-lg">Без боли</h3>
+        <p class="text-sm text-slate-600 mt-2">Карпульная анестезия и аппликационное обезболивание перед уколом.</p>
+      </div>
+      <div class="reveal p-6 rounded-3xl bg-slate-50">
+        <div class="w-12 h-12 rounded-2xl bg-white shadow flex items-center justify-center text-2xl mb-4">📋</div>
+        <h3 class="font-bold text-lg">Цена до лечения</h3>
+        <p class="text-sm text-slate-600 mt-2">Письменный план и смета. Итог не меняется без вашего согласия.</p>
+      </div>
+      <div class="reveal p-6 rounded-3xl bg-slate-50">
+        <div class="w-12 h-12 rounded-2xl bg-white shadow flex items-center justify-center text-2xl mb-4">🦷</div>
+        <h3 class="font-bold text-lg">Всё в одной клинике</h3>
+        <p class="text-sm text-slate-600 mt-2">Терапия, хирургия, ортодонтия, имплантация и 3D-снимок на месте.</p>
+      </div>
+      <div class="reveal p-6 rounded-3xl bg-slate-50">
+        <div class="w-12 h-12 rounded-2xl bg-white shadow flex items-center justify-center text-2xl mb-4">🧒</div>
+        <h3 class="font-bold text-lg">Детский приём</h3>
+        <p class="text-sm text-slate-600 mt-2">Адаптационный первый визит в игровой форме, без лечения.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="bg-slate-50 py-16 md:py-24">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="max-w-2xl">
+        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900">Услуги и цены</h2>
+        <p class="mt-3 text-slate-600">Указаны цены «от». Точную стоимость врач назовёт после бесплатного осмотра.</p>
+      </div>
+      <div class="mt-8 flex flex-wrap gap-2" id="tabs">
+        <button data-tab="therapy" class="tab px-4 py-2 rounded-full text-sm font-semibold bg-brand-600 text-white">Лечение</button>
+        <button data-tab="implant" class="tab px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-700">Имплантация</button>
+        <button data-tab="ortho" class="tab px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-700">Брекеты и элайнеры</button>
+        <button data-tab="hygiene" class="tab px-4 py-2 rounded-full text-sm font-semibold bg-white text-slate-700">Гигиена и отбеливание</button>
+      </div>
+      <div class="mt-6 bg-white rounded-3xl shadow-sm divide-y divide-slate-100" id="priceList"></div>
+      <div class="mt-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-100 rounded-3xl p-6">
+        <div>
+          <p class="font-bold text-slate-900">Рассрочка Kaspi 0-0-12 на любое лечение от 30 000 ₸</p>
+          <p class="text-sm text-slate-600">Без переплат и первого взноса, оформление прямо в клинике за 5 минут.</p>
+        </div>
+        <a href="#form" class="shrink-0 bg-slate-900 text-white text-sm font-semibold px-5 py-3 rounded-xl hover:bg-slate-700">Рассчитать платёж</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Doctors -->
+  <section id="doctors" class="max-w-6xl mx-auto px-4 py-16 md:py-24">
+    <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900">Врачи</h2>
+    <p class="mt-3 text-slate-600 max-w-2xl">Каждый врач регулярно проходит повышение квалификации. Сертификаты можно посмотреть в клинике.</p>
+    <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="reveal group">
+        <div class="aspect-[4/5] rounded-3xl bg-gradient-to-br from-brand-100 to-brand-200 flex items-end p-5 relative overflow-hidden">
+          <span class="absolute top-5 right-5 text-6xl font-extrabold text-white/60">АС</span>
+          <span class="bg-white/80 backdrop-blur text-xs font-semibold px-3 py-1 rounded-full">Стаж 9 лет</span>
+        </div>
+        <h3 class="mt-4 font-bold">Айгерим Серикова</h3><p class="text-sm text-slate-500">Терапевт, эндодонтист</p>
+      </div>
+      <div class="reveal group">
+        <div class="aspect-[4/5] rounded-3xl bg-gradient-to-br from-sky-100 to-sky-200 flex items-end p-5 relative overflow-hidden">
+          <span class="absolute top-5 right-5 text-6xl font-extrabold text-white/60">ДК</span>
+          <span class="bg-white/80 backdrop-blur text-xs font-semibold px-3 py-1 rounded-full">Стаж 14 лет</span>
+        </div>
+        <h3 class="mt-4 font-bold">Данияр Касымов</h3><p class="text-sm text-slate-500">Хирург-имплантолог</p>
+      </div>
+      <div class="reveal group">
+        <div class="aspect-[4/5] rounded-3xl bg-gradient-to-br from-violet-100 to-violet-200 flex items-end p-5 relative overflow-hidden">
+          <span class="absolute top-5 right-5 text-6xl font-extrabold text-white/60">ЕМ</span>
+          <span class="bg-white/80 backdrop-blur text-xs font-semibold px-3 py-1 rounded-full">Стаж 7 лет</span>
+        </div>
+        <h3 class="mt-4 font-bold">Елена Миронова</h3><p class="text-sm text-slate-500">Ортодонт</p>
+      </div>
+      <div class="reveal group">
+        <div class="aspect-[4/5] rounded-3xl bg-gradient-to-br from-emerald-100 to-emerald-200 flex items-end p-5 relative overflow-hidden">
+          <span class="absolute top-5 right-5 text-6xl font-extrabold text-white/60">АН</span>
+          <span class="bg-white/80 backdrop-blur text-xs font-semibold px-3 py-1 rounded-full">Стаж 5 лет</span>
+        </div>
+        <h3 class="mt-4 font-bold">Арман Нурланов</h3><p class="text-sm text-slate-500">Детский стоматолог</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Steps -->
+  <section class="bg-brand-900 text-white py-16 md:py-24">
+    <div class="max-w-6xl mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-extrabold">Как проходит первый визит</h2>
+      <div class="mt-10 grid md:grid-cols-4 gap-6">
+        <div class="reveal"><p class="text-5xl font-extrabold text-brand-500">01</p><h3 class="mt-3 font-bold text-lg">Запись</h3><p class="text-brand-100 text-sm mt-2">Пишете в WhatsApp или оставляете заявку, администратор подбирает время.</p></div>
+        <div class="reveal"><p class="text-5xl font-extrabold text-brand-500">02</p><h3 class="mt-3 font-bold text-lg">Осмотр и снимок</h3><p class="text-brand-100 text-sm mt-2">Бесплатный осмотр, при необходимости 3D-снимок.</p></div>
+        <div class="reveal"><p class="text-5xl font-extrabold text-brand-500">03</p><h3 class="mt-3 font-bold text-lg">План и смета</h3><p class="text-brand-100 text-sm mt-2">2 варианта лечения с ценами, решение за вами, без давления.</p></div>
+        <div class="reveal"><p class="text-5xl font-extrabold text-brand-500">04</p><h3 class="mt-3 font-bold text-lg">Лечение</h3><p class="text-brand-100 text-sm mt-2">Без боли, с гарантией. Напомним о контрольном визите.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section id="reviews" class="max-w-6xl mx-auto px-4 py-16 md:py-24">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900">Отзывы пациентов</h2>
+        <p class="mt-3 text-slate-600">Пример блока отзывов (тексты демонстрационные).</p>
+      </div>
+      <div class="flex gap-2">
+        <button id="prev" class="w-11 h-11 rounded-full border border-slate-200 hover:border-brand-500" aria-label="Назад">←</button>
+        <button id="next" class="w-11 h-11 rounded-full border border-slate-200 hover:border-brand-500" aria-label="Вперёд">→</button>
+      </div>
+    </div>
+    <div id="slider" class="mt-8 flex gap-6 overflow-x-auto snap-x snap-mandatory pb-4" style="scrollbar-width:none">
+      <figure class="snap-start shrink-0 w-[85%] sm:w-[45%] lg:w-[31%] bg-slate-50 rounded-3xl p-6">
+        <p class="text-amber-400">★★★★★</p>
+        <blockquote class="mt-3 text-slate-700">«Боялась стоматологов с детства. Здесь всё объяснили, сделали анестезию так, что я даже укола не почувствовала».</blockquote>
+        <figcaption class="mt-4 text-sm font-semibold">Динара, 34 года</figcaption>
+      </figure>
+      <figure class="snap-start shrink-0 w-[85%] sm:w-[45%] lg:w-[31%] bg-slate-50 rounded-3xl p-6">
+        <p class="text-amber-400">★★★★★</p>
+        <blockquote class="mt-3 text-slate-700">«Поставил два импланта в рассрочку. Смета совпала с итоговой ценой до тенге, это редкость».</blockquote>
+        <figcaption class="mt-4 text-sm font-semibold">Ерлан, 47 лет</figcaption>
+      </figure>
+      <figure class="snap-start shrink-0 w-[85%] sm:w-[45%] lg:w-[31%] bg-slate-50 rounded-3xl p-6">
+        <p class="text-amber-400">★★★★★</p>
+        <blockquote class="mt-3 text-slate-700">«Сын теперь сам просится к "доктору Арману". Первый визит был просто знакомством, без лечения».</blockquote>
+        <figcaption class="mt-4 text-sm font-semibold">Алия, мама Тимура</figcaption>
+      </figure>
+      <figure class="snap-start shrink-0 w-[85%] sm:w-[45%] lg:w-[31%] bg-slate-50 rounded-3xl p-6">
+        <p class="text-amber-400">★★★★★</p>
+        <blockquote class="mt-3 text-slate-700">«Записалась через WhatsApp вечером, ответили через 5 минут. Утром уже вылечили зуб».</blockquote>
+        <figcaption class="mt-4 text-sm font-semibold">Мария, 28 лет</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="bg-slate-50 py-16 md:py-24">
+    <div class="max-w-3xl mx-auto px-4">
+      <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 text-center">Частые вопросы</h2>
+      <div class="mt-10 space-y-3">
+        <details class="group bg-white rounded-2xl p-5"><summary class="flex justify-between items-center cursor-pointer font-semibold">Консультация правда бесплатная?<span class="group-open:rotate-45 transition text-2xl text-brand-600">+</span></summary><p class="mt-3 text-slate-600">Да, первичный осмотр и составление плана лечения бесплатны. Платно только 3D-снимок, если он нужен.</p></details>
+        <details class="group bg-white rounded-2xl p-5"><summary class="flex justify-between items-center cursor-pointer font-semibold">Как работает рассрочка?<span class="group-open:rotate-45 transition text-2xl text-brand-600">+</span></summary><p class="mt-3 text-slate-600">Рассрочка Kaspi 0-0-12 оформляется в клинике по QR. Переплаты нет, платите равными частями.</p></details>
+        <details class="group bg-white rounded-2xl p-5"><summary class="flex justify-between items-center cursor-pointer font-semibold">Будет ли больно?<span class="group-open:rotate-45 transition text-2xl text-brand-600">+</span></summary><p class="mt-3 text-slate-600">Перед уколом наносим обезболивающий гель, затем делаем современную анестезию. Большинство пациентов не чувствуют ничего, кроме лёгкого давления.</p></details>
+        <details class="group bg-white rounded-2xl p-5"><summary class="flex justify-between items-center cursor-pointer font-semibold">Работаете в выходные?<span class="group-open:rotate-45 transition text-2xl text-brand-600">+</span></summary><p class="mt-3 text-slate-600">Пн–Сб 9:00–21:00, Вс 10:00–17:00. При острой боли постараемся принять в день обращения.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Form + Contacts -->
+  <section id="contacts" class="max-w-6xl mx-auto px-4 py-16 md:py-24 grid lg:grid-cols-2 gap-10">
+    <div id="form" class="bg-gradient-to-br from-brand-600 to-brand-900 text-white rounded-3xl p-8 md:p-10">
+      <h2 class="text-3xl font-extrabold">Запишитесь на бесплатную консультацию</h2>
+      <p class="mt-2 text-brand-100">Администратор перезвонит или напишет в течение 15 минут в рабочее время.</p>
+      <form id="leadForm" class="mt-8 space-y-4">
+        <input required name="name" placeholder="Ваше имя" class="w-full rounded-xl px-4 py-3 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-4 focus:ring-brand-200" />
+        <input required name="phone" type="tel" placeholder="+7 (___) ___-__-__" class="w-full rounded-xl px-4 py-3 text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-4 focus:ring-brand-200" />
+        <select name="service" class="w-full rounded-xl px-4 py-3 text-slate-900 focus:outline-none focus:ring-4 focus:ring-brand-200">
+          <option>Консультация</option><option>Лечение зуба</option><option>Имплантация</option><option>Брекеты / элайнеры</option><option>Гигиена</option><option>Детский приём</option>
+        </select>
+        <label class="flex gap-2 text-xs text-brand-100"><input required type="checkbox" class="mt-0.5" /> Согласен(на) на обработку персональных данных</label>
+        <button class="w-full bg-white text-brand-900 font-bold py-4 rounded-xl hover:bg-brand-50 transition">Отправить заявку</button>
+        <p id="formOk" class="hidden text-center font-semibold">Спасибо! Это демо: в реальном проекте заявка придёт в Telegram клиники.</p>
+      </form>
+    </div>
+    <div class="flex flex-col gap-6">
+      <div class="rounded-3xl overflow-hidden bg-slate-100 aspect-video relative">
+        <svg class="absolute inset-0 w-full h-full" preserveAspectRatio="none" viewBox="0 0 400 225"><rect width="400" height="225" fill="#e2e8f0"/><path d="M0 60h400M0 140h400M90 0v225M250 0v225M330 0v225" stroke="#fff" stroke-width="10"/><path d="M0 200L400 20" stroke="#fff" stroke-width="16"/></svg>
+        <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-full text-center">
+          <div class="bg-brand-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">Lumident</div>
+          <div class="w-3 h-3 bg-brand-600 rotate-45 mx-auto -mt-1.5"></div>
+        </div>
+        <a href="#" class="absolute bottom-4 right-4 bg-white text-sm font-semibold px-4 py-2 rounded-xl shadow">Маршрут в 2GIS</a>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-4 text-sm">
+        <div class="bg-slate-50 rounded-2xl p-5"><p class="text-slate-500">Адрес</p><p class="font-semibold mt-1">г. Алматы, ул. Примерная, 10</p></div>
+        <div class="bg-slate-50 rounded-2xl p-5"><p class="text-slate-500">Телефон</p><p class="font-semibold mt-1">+7 700 000 00 00</p></div>
+        <div class="bg-slate-50 rounded-2xl p-5"><p class="text-slate-500">Режим работы</p><p class="font-semibold mt-1">Пн–Сб 9–21, Вс 10–17</p></div>
+        <div class="bg-slate-50 rounded-2xl p-5"><p class="text-slate-500">Лицензия</p><p class="font-semibold mt-1">№ 00000000 (пример)</p></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-slate-100 py-8 text-center text-xs text-slate-400 px-4">
+    © 2026 Lumident (вымышленный бренд). Демо-проект портфолио. Имеются противопоказания, необходима консультация специалиста.
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a href="https://wa.me/77000000000" target="_blank" class="fixed bottom-5 right-5 z-50 w-14 h-14 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow-xl hover:scale-110 transition" aria-label="WhatsApp">
+    <svg class="w-7 h-7" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.5 12.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1l-.9 1.2c-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5.3-.5c.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.7.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
+  </a>
+
+  <script>
+    // Price list tabs
+    const prices = {
+      therapy: [['Лечение кариеса (световая пломба)','от 15 000 ₸'],['Лечение каналов, 1 канал','от 25 000 ₸'],['Восстановление зуба','от 22 000 ₸'],['Удаление зуба','от 10 000 ₸']],
+      implant: [['Имплант (корейская система)','от 180 000 ₸'],['Имплант (европейская система)','от 290 000 ₸'],['Коронка на имплант (цирконий)','от 120 000 ₸'],['Синус-лифтинг','от 150 000 ₸']],
+      ortho: [['Консультация ортодонта','0 ₸'],['Металлические брекеты (1 челюсть)','от 250 000 ₸'],['Керамические брекеты (1 челюсть)','от 350 000 ₸'],['Элайнеры (курс)','от 900 000 ₸']],
+      hygiene: [['Профессиональная гигиена (Air Flow + ультразвук)','от 18 000 ₸'],['Детская гигиена','от 9 000 ₸'],['Отбеливание (кабинетное)','от 70 000 ₸'],['Фторирование','от 5 000 ₸']]
+    };
+    const list = document.getElementById('priceList');
+    function render(tab){
+      list.innerHTML = prices[tab].map(([n,p]) => `<div class="flex justify-between items-center gap-4 px-6 py-4"><span>${n}</span><span class="font-bold text-slate-900 whitespace-nowrap">${p}</span></div>`).join('');
+      document.querySelectorAll('.tab').forEach(b => {
+        const on = b.dataset.tab === tab;
+        b.className = 'tab px-4 py-2 rounded-full text-sm font-semibold ' + (on ? 'bg-brand-600 text-white' : 'bg-white text-slate-700');
+      });
+    }
+    document.querySelectorAll('.tab').forEach(b => b.addEventListener('click', () => render(b.dataset.tab)));
+    render('therapy');
+
+    // Slots
+    document.querySelectorAll('.slot').forEach(s => s.addEventListener('click', () => {
+      document.querySelectorAll('.slot').forEach(x => x.classList.remove('bg-brand-600','text-white','border-brand-600'));
+      s.classList.add('bg-brand-600','text-white','border-brand-600');
+      document.getElementById('slotCta').textContent = 'Записаться на ' + s.textContent;
+    }));
+
+    // Reviews slider
+    const slider = document.getElementById('slider');
+    document.getElementById('next').onclick = () => slider.scrollBy({left: slider.clientWidth * .8, behavior: 'smooth'});
+    document.getElementById('prev').onclick = () => slider.scrollBy({left: -slider.clientWidth * .8, behavior: 'smooth'});
+
+    // Form (demo)
+    document.getElementById('leadForm').addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById('formOk').classList.remove('hidden');
+      e.target.reset();
+    });
+
+    // Reveal on scroll
+    const io = new IntersectionObserver(es => es.forEach(en => en.isIntersecting && en.target.classList.add('show')), {threshold: .15});
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // RU / KZ toggle (hero only, demo)
+    const i18n = {
+      kz: {
+        badge: 'Бүгін бос уақыт бар',
+        h1: 'Баруға <span class="text-brand-600">қорықпайтын</span> стоматология',
+        sub: 'Заманауи анестезиямен ауыртпай емдейміз, бағаны емдеуге дейін айтамыз. Kaspi 0-0-12 бөліп төлеу.',
+        cta1: 'WhatsApp арқылы жазылу',
+        cta2: 'Бағаларды көру'
+      }
+    };
+    const ru = {};
+    document.querySelectorAll('[data-i18n]').forEach(el => ru[el.dataset.i18n] = el.innerHTML);
+    let lang = 'ru';
+    document.getElementById('langBtn').onclick = () => {
+      lang = lang === 'ru' ? 'kz' : 'ru';
+      const dict = lang === 'kz' ? i18n.kz : ru;
+      document.querySelectorAll('[data-i18n]').forEach(el => el.innerHTML = dict[el.dataset.i18n]);
+      document.getElementById('langBtn').textContent = lang === 'ru' ? 'ҚАЗ' : 'РУС';
+      document.documentElement.lang = lang === 'ru' ? 'ru' : 'kk';
+    };
+  </script>
+</body>
+</html>
